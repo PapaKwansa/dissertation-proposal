@@ -1,0 +1,39 @@
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.lol
+
+# Bibliography build files
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# latexmk files
+*.fls
+*.fdb_latexmk
+
+# SyncTeX
+*.synctex
+*.synctex.gz
+
+# Other generated files
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+
+# Main dissertation output only
+/thesis.pdf
+
+# Editor and OS temporary files
+*~
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
