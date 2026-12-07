@@ -31,6 +31,9 @@
 \usepackage{fancyhdr}                                 % Control page location
 \usepackage{graphicx}                                 % Include figures
 \usepackage{setspace}                                 % Control spacing
+\usepackage{pdflscape}                                % Allow landscape pages
+\usepackage{pgfgantt}                                 % Gantt charts
+
 
 
 %

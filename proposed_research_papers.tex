@@ -1,0 +1,636 @@
+% !TEX root = thesis.tex
+% Working proposal chapter prepared 2026-12-03 for Henry Arhin.
+% Adapt the wording after reading the cited papers and discussing the scope.
+% Proposed contributions and hypotheses below are NOT completed findings.
+% No new simulations were performed to prepare this chapter.
+% Bibliography: proposed_research_papers_references_2026-12-03.bib.
+% Merge references by DOI with bibliography.bib before using both resources.
+% In particular, Roudini2023 and Roudini2023Proxy identify the same paper.
+% Requires the existing amsmath, amssymb and biblatex setup.
+% Put this chapter after Research Design and the literature review, before
+% Methodology; avoid repeating its full study descriptions in Research Design.
+
+\chapter{Proposed Research Papers}
+\label{ch:proposed_research_papers}
+
+\section{Dissertation Rationale and Relationship Among the Papers}
+\label{sec:prp:rationale}
+
+This dissertation will investigate the conditions under which pressure and
+multicomponent strain observations support reliable characterization of
+subsurface reservoirs. The work builds on research demonstrating the feasibility
+of in situ strain monitoring, hydraulic interpretation of shallow strain during
+well tests, and characterization of reservoir geometry using strain tensor
+observations \parencite{Murdoch2020,Murdoch2021,Murdoch2023}.
+The proposed advance is to evaluate the reliability of those interpretations
+when pressure loading, geological structure, observation coverage, and
+computational approximations are uncertain.
+
+The dissertation will comprise three complementary studies. Paper~1 will
+evaluate the consequences of pressure-loading assumptions for inferred geometry
+and mechanical properties. Paper~2 will establish which selected properties
+and parameter combinations are distinguishable and will evaluate monitoring
+designs that improve those constraints under uncertainty. Paper~3 will evaluate
+surrogate-assisted sequential inference, with explicit tests of approximation
+error, uncertainty, predictive performance, and computation time. The papers
+will share verified models and observation definitions, while addressing
+different scientific questions.
+
+The research will initially address single-phase flow and small-strain,
+quasi-static poroelastic responses under conditions for which these assumptions
+are appropriate \parencite{Biot1941,Wang2000}. North Avant will provide the
+principal field setting, together with controlled synthetic experiments that
+allow known generating parameters to be compared with inferred values.
+Fracture slip and propagation, multiphase flow, and thermal or chemical
+processes are outside the core dissertation scope. Their possible influence
+will be assessed as a limitation; introducing them would require an explicit
+revision of the study scope.
+
+The overarching research question is:
+\begin{quote}
+Under what model, observation, and computational conditions can joint
+pressure--strain measurements provide sufficiently accurate, informative, and
+timely estimates of reservoir properties to support field interpretation and
+monitoring design?
+\end{quote}
+
+The proposed contributions are research targets. Their novelty will be refined
+through detailed comparison with the closest previous studies, and their
+validity will depend on the numerical and field evidence obtained.
+
+\subsection{Common Forward Models and Observation Definitions}
+\label{subsec:prp:common_models}
+
+The studies will use a hierarchy of representations: analytical mechanics
+under prescribed pressure; spatially distributed pressure calculated by a
+hydraulic model and applied to analytical mechanical kernels; and coupled
+numerical poroelastic models with selected geological and mechanical
+heterogeneity. Hydraulic parameters affect the second representation through
+the evolving pressure field. This flow-to-mechanics calculation will be
+distinguished from a two-way coupled formulation in which deformation also
+enters fluid mass conservation.
+
+Each model will be associated with an explicit observation operator that
+represents pressure measurement location, strain component, instrument
+orientation, sensor depth, and any spatial or temporal averaging. Numerical
+tensor components will not be assumed to correspond directly to every
+instrument channel. Intrinsic permeability and hydraulic conductivity will
+be identified by their definitions and units. Constitutively linked storage
+and mechanical parameters will be treated consistently.
+
+Before inverse interpretation, the relevant calculations will be evaluated
+using compatible analytical limits, matched numerical benchmarks, conservation
+checks, and spatial and temporal refinement. Classical confined-aquifer
+solutions will be used only where their source, boundary, and storage
+assumptions apply \parencite{Theis1935,CooperJacob1946}. Cross-code comparisons
+will match the governing equations and physical configuration; differences
+between an axisymmetric model and a heterogeneous three-dimensional model
+will instead be treated as differences between model representations.
+
+\subsection{Primary Evaluation Targets}
+\label{subsec:prp:evaluation_targets}
+
+Each study will specify its principal target and acceptance criteria before
+the final experiments. Paper~1 will initially examine one lateral source
+dimension and an effective modulus, with parameter-error tolerances and
+withheld-prediction criteria related to the intended geological interpretation
+and observation uncertainty. Paper~2 will initially target uncertainty in
+a selected hydraulic contrast while treating a mechanical contrast as an
+uncertain quantity, and will compare designs under one common installation
+budget and one principal uncertainty-reduction objective. Paper~3 will
+declare an inference-discrepancy measure, an uncertainty-calibration
+assessment, and an update deadline on a specified computing platform.
+Numerical values for these criteria will be justified from the field
+requirements and error model rather than chosen after inspecting results.
+
+\section{Paper 1: Pressure-Loading Assumptions and the Reliability of Shallow-Strain Interpretation}
+\label{sec:prp:paper1}
+
+\subsection{Motivation, Prior Work, and Specific Research Gap}
+\label{subsec:prp:paper1_gap}
+
+Analytical reservoir representations offer efficient calculations and can
+clarify the relationships among pressure, source geometry, and deformation.
+Distributed pressure and superposition are established approaches:
+\textcite{DuOlson2001} represented reservoir pressure with rectangular blocks
+and investigated pressure-front inversion from displacement, while
+\textcite{WangenHalvorsen2020} developed analytical deformation solutions for
+spatially varying pressure. Shallow-strain interpretations have also constrained
+reservoir geometry and lateral boundaries at North Avant
+\parencite{Murdoch2023,Roudini2025Boundaries}.
+
+The question addressed here is how accurately a simplified pressure-loading
+representation preserves the geological and mechanical interpretation supported
+by a particular observation network. The study will investigate whether
+differences in spatial pressure loading can be accommodated by changes in
+inferred source dimensions, location, orientation, or stiffness, and whether
+independent pressure observations or omitted strain observations reveal that
+compensation. And also, the effects of combining both pressure and strain observations 
+at a particular location will be examined.
+ Model discrepancy can confound physical parameter estimates
+and requires explicit treatment \parencite{BrynjarsdottirOHagan2014}.
+The scientific target is a quantified domain of applicability for the
+interpretation, rather than the introduction of superposition itself.
+
+\subsection{Research Questions and Working Hypotheses}
+\label{subsec:prp:paper1_questions}
+
+\begin{enumerate}
+    \item Under what hydraulic, geometric, and observational conditions does
+    a uniform-pressure representation produce materially different geometric
+    or mechanical estimates from a distributed-pressure representation?
+    \item Which observations distinguish changes in geological source extent
+    from changes in the evolving pressure footprint? 
+    \item Which diagnostics reveal consequential model error when a simplified
+    model fits the calibration observations adequately?
+\end{enumerate}
+
+The first working hypothesis is that pressure-shape error can be absorbed into
+geometric or mechanical estimates in some configurations, producing acceptable
+calibration fits but inaccurate predictions elsewhere. The second is that the
+value of independent pressure information and additional strain components
+depends on where and when they sample the evolving response. These hypotheses
+will be tested alongside cases in which the simplified interpretation is
+adequate.
+
+\subsection{Methods and Controlled Comparisons}
+\label{subsec:prp:paper1_methods}
+
+The analytical calculation will use the implemented volume-source mechanics
+and pressure superposition. Additional cavity or fracture kernels will not be
+introduced unless required by the physical question and separately verified.
+For a prescribed mechanical configuration, the relationship between loading
+and strain can be written schematically as
+\begin{equation}
+    \boldsymbol{\epsilon}_{s}(t)
+    =
+    \sum_{j=1}^{N_p}
+    \mathbf{G}_{sj}(\boldsymbol{\theta}_{m},
+                    \boldsymbol{\theta}_{g})
+    \Delta p_j(t;\boldsymbol{\theta}_{h},Q),
+    \label{eq:prp:pressure_to_strain}
+\end{equation}
+where $\boldsymbol{\theta}_{h}$, $\boldsymbol{\theta}_{m}$, and
+$\boldsymbol{\theta}_{g}$ denote hydraulic, mechanical, and geometric
+parameters; $Q$ describes the operating history; and $\mathbf{G}_{sj}$ maps
+pressure in source element $j$ to the selected strain components at station $s$.
+
+The investigation will proceed through four comparisons.
+\begin{enumerate}
+    \item \textbf{Implementation and numerical accuracy.}
+    Uniformly loaded sub-elements will be compared with the equivalent
+    uniformly loaded source. Pressure-element refinement and the extent of
+    the pressure-integration region will be examined for the observations
+    used in the inverse experiments.
+    \item \textbf{Pressure-shape isolation.}
+    With geometry and mechanics fixed, spatially distributed pressure will
+    be compared with its volume-average pressure over the same source region.
+    This controls the integrated loading while isolating its spatial
+    distribution. Using the true average is an explicitly synthetic control,
+    not an assumed field measurement.
+    \item \textbf{Interpretation under simplified loading.}
+    Synthetic observations will be fitted with both uniform and distributed
+    loading models. The first inverse experiment will estimate a small
+    parameter subset, such as one lateral dimension and an effective modulus,
+    while maintaining an independent pressure constraint. Free pressure
+    amplitude and free modulus will not be treated as separately determined
+    where the mechanical response depends only on their ratio.
+    \item \textbf{Transfer and robustness.}
+    Estimates will be used to predict withheld stations, components, times,
+    or injection episodes. Selected experiments will use independently
+    generated numerical responses. Additional discrepancies will be introduced
+    separately so that loading error can be distinguished from mechanical,
+    boundary, or observation-operator error.
+\end{enumerate}
+
+The experimental variables will include diffusion time relative to the test
+duration, observation distance relative to source depth and extent, pressure
+constraints, strain-component availability, and observation error. Geological
+extent and a threshold-defined pressure footprint will remain distinct
+quantities; sensitivity to the selected footprint threshold will be reported.
+The numerical pressure-integration support will be checked separately and
+will not be interpreted as a geological boundary.
+
+\subsection{Preliminary Results and Main Manuscript Outputs}
+\label{subsec:prp:paper1_results}
+
+The minimum preliminary package will contain a numerical-check table and two
+composite figures. The first figure will show pressure snapshots during early
+injection, late injection, and recovery, together with the resulting
+multicomponent strain histories for fixed geology and mechanics. The second
+will compare true and inferred parameters, calibration residuals, and withheld
+predictions for the uniform and distributed loading interpretations. A
+noise-free experiment followed by an explicitly specified noisy experiment
+will separate approximation effects from observation perturbations.
+
+The full manuscript will extend these comparisons across a bounded set of
+conditions and evaluate the assumptions against available field records.
+Primary outcomes will include parameter error in synthetic cases, predictive
+error, interval coverage where repeated experiments support its estimation,
+and the ability of residual diagnostics to identify inaccurate interpretations.
+In field cases, agreement with independent observations will be assessed;
+unknown reservoir properties will not be treated as known truth.
+
+\subsection{Anticipated Contribution and Scope}
+\label{subsec:prp:paper1_contribution}
+
+The anticipated contribution is a physically interpretable assessment of
+when simplified pressure loading is sufficient and when it changes the
+reservoir interpretation. The study will seek to explain the mechanisms of
+compensation and identify observations that expose them. A biased estimate
+under a wrong model will be distinguished from demonstrated practical
+nonuniqueness among admissible models. The resulting applicability guidance
+will inform the model choices and nuisance-parameter treatment in Paper~2.
+
+\section{Paper 2: Identifiability and Robust Sensor Design for Joint Pressure--Strain Characterization}
+\label{sec:prp:paper2}
+
+\subsection{Motivation, Prior Work, and Specific Research Gap}
+\label{subsec:prp:paper2_gap}
+
+Joint poroelastic inversion of hydraulic and deformation observations is
+established \parencite{IglesiasMcLaughlin2012,HesseStadler2014}.
+Distributed strain has also been used to estimate hydraulic properties in
+layered aquifers, with limitations arising from parameter interactions and
+noise \parencite{Zhang2021DSS}. Recent modeling demonstrates that layering in
+hydraulic and mechanical properties alters transient poroelastic responses
+\parencite{Shodunke2026}. These studies motivate a more specific question:
+which selected properties and spatial contrasts remain distinguishable with
+the available shallow strain tensor and pressure observations when uncertain
+loading, mechanics, and sensor response are included?
+
+Optimal experimental design under uncertainty is likewise an established
+methodological field. Designs for nonlinear inverse problems can account for
+secondary model uncertainties, and robust formulations consider uncertainty
+in the model, prior, or error assumptions
+\parencite{Alexanderian2024ModelUncertainty,Chowdhary2026RobustOED}.
+This study will adapt appropriate design methods to the pressure--strain
+problem and test the physical reasons why a layout succeeds or fails. It will
+not claim that optimizing sensor locations or accounting for model uncertainty
+is itself new.
+
+\subsection{Research Questions and Working Hypotheses}
+\label{subsec:prp:paper2_questions}
+
+\begin{enumerate}
+    \item Which hydraulic, mechanical, and geometric quantities are
+    individually constrained, constrained only through combinations, or
+    unresolved by the available observations?
+    \item How do instrument location, depth, orientation, measured components,
+    and sampling times alter these constraints?
+    \item Do designs evaluated over plausible reservoir and error
+    configurations provide more reliable nonlinear recovery and prediction
+    than designs optimized at a single nominal model?
+\end{enumerate}
+
+The first hypothesis is that the additional information from strain depends
+on mechanical contrasts and observation geometry, and may be reduced when
+these are uncertain. The second is that a design with strong local
+information metrics can perform poorly away from its reference model,
+whereas a design evaluated across relevant uncertainties can improve
+reliability for a stated characterization target. Neither hypothesis implies
+that every property in every geological layer will be recoverable.
+
+\subsection{Methods and Monitoring-Design Experiments}
+\label{subsec:prp:paper2_methods}
+
+The study will begin with verified homogeneous and simple layered
+configurations and progress to the site model when its relevant responses
+have been verified. The initial inverse problem will contain a small set of
+unknowns, such as a reservoir permeability, one hydraulic contrast, and one
+mechanical contrast. Geometry and other quantities will initially be
+constrained independently. Additional unknowns will be introduced only to
+address a documented limitation or a scientifically necessary uncertainty.
+
+Pressure-only, strain-only, and joint inversions will use consistent
+parameterizations, priors, and observation-error assumptions. Local
+sensitivity and singular-value analyses will be used to diagnose parameter
+trade-offs, followed by nonlinear recovery, likelihood profiles, or posterior
+analysis as appropriate. Profile methods provide a practical complement to
+local curvature calculations \parencite{Raue2009Identifiability}. Sensitivity will not be
+equated with identifiability, and a local full-rank Jacobian will not be
+interpreted as proof of global uniqueness.
+
+The core observation-design problem will select stations and measured
+components from a finite set, with candidate depths, orientations, and
+sampling times fixed. A small number of sensitivity cases will examine
+changes in depth or timing. Installation access, instrument count, and a
+stated cost model will constrain the feasible designs. The initial primary
+objective will be reduction of uncertainty in a selected permeability
+contrast while accounting for the other uncertain quantities. Relevant
+posterior-uncertainty and expected-information criteria will be drawn from Bayesian design methods
+\parencite{HuanMarzouk2013OED,Alexanderian2016NonlinearOED}.
+
+Four design baselines will be compared: the existing network, feasible random
+or space-filling networks of comparable cost, a design selected at one nominal
+model, and a design evaluated across plausible parameter and model
+configurations. The comparison will include the following controls:
+\begin{enumerate}
+    \item Designs will be selected using a training set of plausible
+    configurations and assessed using independent test configurations.
+    \item Nonlinear recovery and withheld prediction will be evaluated in
+    addition to the design objective itself.
+    \item Sensor dropout, uncertain calibration or orientation, and plausible
+    correlated errors will be examined where supported by instrument and
+    baseline data; observation correlations will be included in the
+    design calculation \parencite{AttiaConstantinescu2022CorrelatedOED}.
+    \item Hypothetical new sensors will be labeled explicitly. Retrospective
+    removal of existing sensors can test information loss, but cannot verify
+    the performance of an uninstalled sensor at a new location.
+\end{enumerate}
+
+Sequential adaptation of measurement timing may be evaluated as an extension
+after the fixed-network comparison. The core study will concern feasible
+monitoring choices; optimizing injection operations will remain outside the
+initial scope.
+
+\subsection{Preliminary Results and Main Manuscript Outputs}
+\label{subsec:prp:paper2_results}
+
+The first preliminary figure will show observation-error-scaled sensitivities
+and the principal parameter trade-offs for a small verified layered example.
+The second will compare parameter recovery and predictive performance for
+pressure-only, strain-only, and joint inversion, including one
+station-removal or alternative-layout experiment. For an initial
+three-parameter finite-difference screen, a baseline and paired perturbations
+provide a bounded starting calculation; selected derivatives will also be
+checked for perturbation-size and numerical-error sensitivity.
+
+The full study will assess repeated synthetic cases, prior sensitivity,
+uncertainty calibration, and the stability of monitoring recommendations
+across the selected model family. It will report recoverable properties and
+combinations, unresolved quantities, and the marginal benefit of additional
+observations. Field evaluation will use measured data and independent
+geological constraints, with explicit separation between measured and
+hypothetical observation configurations.
+An interpretation guide will connect each target quantity to the useful
+observation types, spatial coverage, sampling interval, and remaining
+ambiguities, conditional on the tested model and error assumptions.
+
+\subsection{Anticipated Contribution and Scope}
+\label{subsec:prp:paper2_contribution}
+
+The anticipated contribution is a field-relevant account of how hydraulic
+contrasts, mechanical structure, and sensor configuration jointly determine
+the information available for reservoir characterization. The study will seek
+monitoring recommendations that retain predictive value across stated
+uncertainties and will explain when a simpler parameterization is warranted.
+The paper's principal contribution will be inference and monitoring guidance,
+rather than a new optimization criterion or a general uniqueness theorem.
+
+\section{Paper 3: Reliable Sequential Pressure--Strain Inversion With Information-Aware Surrogates}
+\label{sec:prp:paper3}
+
+\subsection{Motivation, Prior Work, and Specific Research Gap}
+\label{subsec:prp:paper3_gap}
+
+Computational cost can limit repeated poroelastic inversion during field
+testing. \textcite{Roudini2023Proxy} already demonstrated proxy-assisted
+Bayesian strain inversion and a strategy for checking convergence toward
+simulator results. Likelihood-informed model reduction and the relationship
+between emulator error and posterior approximation also have established
+foundations \parencite{Cui2016LikelihoodReduction,StuartTeckentrup2018}.
+Accordingly, speedup from a surrogate, a high aggregate prediction score, or
+the use of a different machine-learning architecture will not constitute
+the proposed contribution by itself.
+
+The study will investigate whether computational approximations preserve
+the observation features that constrain the selected reservoir quantities,
+including small strain components whose parameter information may not be
+well represented by a variance-dominated output reduction. It will then
+evaluate whether the resulting inference can be updated as observations
+arrive, while maintaining a stated uncertainty and latency requirement.
+The goal is a tested balance among inference accuracy, computation, and
+timeliness under realistic data availability.
+
+\subsection{Research Questions and Working Hypotheses}
+\label{subsec:prp:paper3_questions}
+
+\begin{enumerate}
+    \item Under what conditions does low aggregate surrogate prediction
+    error conceal consequential error in parameter estimates, uncertainty,
+    or withheld predictions?
+    \item Can observation- or likelihood-informed reduction and targeted
+    simulator evaluations preserve the relevant inference at lower total
+    cost than the chosen reference approach?
+    \item How do the information available and the reliability of parameter
+    estimates evolve during injection and recovery, and which update
+    intervals are feasible on specified computing resources?
+\end{enumerate}
+
+The first hypothesis is that an aggregate output score can mask loss of weak
+but informative observations. The second is that reduction and refinement
+directed toward the inverse problem can improve the trade-off between
+computational cost and inference error. The third is that sequential
+estimation will reveal when the data become informative about particular
+parameters; rapid computation alone will not make poorly constrained
+properties informative early in a test.
+
+\subsection{Surrogate Construction and Error Assessment}
+\label{subsec:prp:paper3_surrogates}
+
+The existing principal-component and Gaussian-process approach will provide
+the initial baseline. The primary prototype will compare ordinary and
+observation-error-scaled reduction, use a fixed surrogate within each
+sequential replay, and evaluate static-parameter sequential inference against
+batch reference calculations. Whole simulator realizations will be separated into
+training and evaluation sets, and learned scaling and reduction will be
+fitted using training data only. Evaluation will report pressure and strain
+errors by component, station, and time, in physical units and in relation
+to the observation-error model.
+
+One initial improvement will be evaluated: reduction after scaling outputs
+by observation uncertainty. Likelihood-informed alternatives and adaptive
+training will be contingencies motivated by demonstrated limitations of the
+primary prototype. Information preservation will be tested through parameter
+and predictive inference rather than assumed from the reduction procedure.
+Additional reference simulations will first be used between replay
+experiments where approximation error could change a material inverse
+conclusion, with simulator cost included in the evaluation.
+
+Emulator error, numerical error, physical model discrepancy, and measurement
+error will be distinguished. An emulator-error covariance will not be added
+uncritically to a measurement covariance: the associated assumptions about
+bias, dependence, and distribution must be stated and checked.
+Approximation-error treatment will draw on established inverse-problem
+methods \parencite{KaipioSomersalo2007}. Where feasible, reference-model
+correction will be evaluated using a valid algorithm, such as an appropriate
+two-stage acceptance scheme \parencite{ChristenFox2005}. A small number of
+forward checks will not be described as proof that the entire surrogate
+posterior matches the reference posterior.
+
+The surrogate input variables and training domain must match the inverse
+problem. A surrogate trained only on permeability variations will not be used
+to claim recovery of unknown stiffness or geometry without corresponding
+training information and evaluation.
+
+\subsection{Sequential Inference and Timing Protocol}
+\label{subsec:prp:paper3_online}
+
+The first sequential implementation will retain static material parameters
+and update their uncertainty as new data become available. Sequential Monte
+Carlo will provide the initial approach for the bounded parameterization
+\parencite{DelMoral2006SMC}; batch inference using an established
+sampler will provide a reference at matched observation cutoffs
+\parencite{Vrugt2009DREAM}. The sequential update is
+\begin{equation}
+    \pi_n(\boldsymbol{\theta})
+    \propto
+    p(\mathbf{d}_n\mid\mathbf{d}_{1:n-1},\boldsymbol{\theta})
+    \pi_{n-1}(\boldsymbol{\theta}),
+    \label{eq:prp:sequential_update}
+\end{equation}
+so that each observation contribution is assimilated once. Temporally
+correlated errors require the appropriate conditional likelihood rather than
+repeated use of independent likelihood terms.
+
+If adaptive surrogate refinement is subsequently introduced, changes to the
+surrogate or error model will also change the approximation to earlier
+likelihood terms. Accumulated likelihoods will therefore be reevaluated and
+the sequential population corrected through appropriate reweighting and
+rejuvenation, or the inference restarted. The target distribution and the
+conditions of the chosen correction algorithm will be stated explicitly.
+
+A chronological replay will supply only observations and operating history
+available at each cutoff. Scaling, training, drift correction, and parameter
+selection must not use withheld future field observations. Offline training
+on simulated trajectories under a predefined admissible operating schedule
+does not itself violate this separation. Conditional forecasts will state
+the assumed future operating schedule. Training simulations that use one
+fixed schedule will not be assumed to support arbitrary future schedules.
+
+A decision-relevant update interval and computing platform will be specified
+before the timing experiment. The measured processing budget will include
+data checking, preprocessing, surrogate prediction, inverse updating,
+diagnostics, any synchronous reference-model calculations, and report
+generation. Observation timestamps and data-arrival times will distinguish
+acquisition/transfer delay from computational processing. Median and
+upper-tail update times and missed deadlines will be reported.
+Offline training and asynchronous numerical checks will be reported
+separately, with the status of provisional and reference-checked estimates
+made explicit.
+
+Chronological replay can establish replay performance and computational
+feasibility. A live real-time claim will additionally require end-to-end
+testing with the deployed acquisition and processing system. If only replay
+is completed, that limitation will be stated in the manuscript.
+
+\subsection{Preliminary Results and Main Manuscript Outputs}
+\label{subsec:prp:paper3_results}
+
+The first preliminary figure will show independent surrogate prediction errors
+by observation type and relative to assumed measurement errors. The second
+will compare direct-model and surrogate-assisted inference for a tractable
+case, including parameter uncertainty, withheld predictions, and computation
+time. A short sequential replay will provide an initial record of how
+estimates and uncertainty change with the observation cutoff.
+
+The full study will evaluate several inverse cases, relevant error conditions,
+and selected departures from the training distribution. Synthetic experiments
+will assess parameter error and uncertainty coverage; field replay will assess
+held-out predictive performance and consistency with independent constraints.
+The study will compare the baseline surrogate, the proposed improvement, and
+the reference calculation at equivalent data availability. Total cost will
+include data generation, training, adaptation, checking, and inference.
+The first observation cutoff at which a specified characterization target
+meets its uncertainty and predictive criteria will be reported alongside
+computation time, distinguishing time needed to acquire information from
+time needed to calculate an estimate.
+
+\subsection{Anticipated Contribution and Scope}
+\label{subsec:prp:paper3_contribution}
+
+The anticipated contribution is an evaluated procedure for determining when
+fast joint pressure--strain inference retains scientifically useful
+information and when it requires further observations, simulator evaluations,
+or a revised model. The study will connect uncertainty and information
+availability to measured update times. Neural approaches will remain
+optional comparators: poromechanical parameter estimation with
+physics-informed networks already exists \parencite{Amini2023PINN}, and any
+additional architecture must demonstrate a benefit for the defined problem.
+
+\section{Shared Field Evaluation, Reproducibility, and Practical Use}
+\label{sec:prp:shared_evaluation}
+
+The papers will use a common data inventory that distinguishes observed
+pressure, strain, operating history, and independent geological information.
+Data gaps, missing channels, calibration uncertainty, preprocessing, and
+possible environmental influences will be documented. In particular, the
+currently reported absence of recovery-pressure measurements will be respected;
+simulated recovery pressure will not be presented as an independent
+measurement. Available recovery strain, omitted stations, or separate
+injection episodes will be used for evaluation where appropriate.
+
+The observation model will distinguish time-varying pressure states from
+material parameters. Apparent drift in a sequential permeability estimate will
+not automatically be interpreted as a change in the rock: limited
+information, uncertain loading, and model inadequacy will be examined first.
+Field parameter truth is generally unavailable, so independent prediction,
+geological consistency, residual structure, and sensitivity to assumptions
+will supplement synthetic recovery.
+
+Calibration, development/validation, and final evaluation assignments will
+be documented across all three studies. An observation repeatedly inspected
+to choose models, priors, processing, or sensor layouts will be treated as
+development data, rather than relabeled as an untouched test. Where limited
+field records prevent a separate final field test, that limitation will be
+stated and the retrospective evaluation distinguished from independent
+synthetic testing.
+
+Each principal result will be linked to a code version, input configuration,
+mesh or discretization, observation definition, parameter and unit table,
+random seed where applicable, and postprocessing procedure. Reports will
+distinguish completed implementation, verification, synthetic feasibility,
+and field evaluation. Benchmark results and a manageable demonstration dataset
+will be supplied with the research code where sharing is permitted.
+
+Practical use will be supported by a documented configuration interface and
+worked examples. The intended workflow will accept station coordinates and
+orientations, operating histories, observations, uncertainties, and a selected
+model parameterization. Outputs will include units, parameter intervals,
+predicted observations, unresolved combinations, model and training-domain
+limitations, and the observations that most improve a stated characterization
+target. A monitoring-design output will report feasible alternatives and
+cost assumptions rather than a universally optimal sensor layout.
+
+Ease of use will be evaluated through reproducible task completion: loading
+the supplied example, checking its configuration, reproducing an inference,
+and comparing an alternative observation layout. A successful workflow must
+expose the conditions under which its outputs can be interpreted. Numerical
+robustness, inference reliability, computational feasibility, and usability
+will be assessed as separate properties.
+
+\section{Preliminary Package and Research Milestones}
+\label{sec:prp:milestones}
+
+The proposal will initially seek six composite preliminary figures, two per
+paper, together with a shared verification-status table and a short sequential
+timing record where feasible. Existing results will be reused only when their
+generating configurations and evidence status can be established. The
+verification table will state which checks are completed, what accuracy they
+support, and which checks remain.
+
+Work will proceed through the following milestones:
+\begin{enumerate}
+    \item Recover reproducible existing outputs and freeze a reference
+    configuration and observation definition.
+    \item Complete the numerical checks and controlled pressure-loading
+    experiment required for Paper~1.
+    \item Verify the selected coupled numerical configurations and complete
+    the small joint-recovery experiment for Paper~2.
+    \item Evaluate alternative observation layouts on independent generating
+    cases and relate their performance to physical parameter trade-offs.
+    \item Audit and improve the surrogate where needed, then compare direct
+    and surrogate-assisted inference for Paper~3.
+    \item Conduct chronological field replay, report uncertainty and timing,
+    and complete the reproducible demonstration workflow.
+\end{enumerate}
+
+Manuscript drafting will proceed alongside these milestones. The research
+timeline will reserve time for independent evaluation, revisions, and
+dissertation integration; manuscript submission and journal acceptance will
+be tracked separately. If a complex parameterization or method fails its
+predeclared evaluation, the associated scope will be reduced and the reason
+documented. The aim is to obtain defensible conclusions about reservoir
+interpretation, monitoring, and timely inference within a coherent and
+manageable program.

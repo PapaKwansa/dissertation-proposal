@@ -1,1 +1,294 @@
+% !TEX root = thesis.tex
+% Working planning baseline: 7 December 2026.
+% Review and adapt this chapter with the advisor and committee.
+% Required in thesis.tex: graphicx, booktabs, pdflscape, hyperref.
+% The supplied Clemson template already loads graphicx, booktabs and hyperref.
+% Add \usepackage{pdflscape} in the preamble.
+% Place Images/research_gantt_2027.pdf in the project's Images directory.
+% Keep one \inputfile{timelines.tex} in thesis.tex; do not input this chapter twice.
+%
 \chapter{Research Timelines}
+\label{ch:research-timelines}
+
+\section{Completion Strategy and Planning Assumptions}
+\label{sec:timeline-strategy}
+
+The proposed research is scheduled for completion by December 2027.
+The plan builds on the analytical and finite-volume models, numerical
+poroelastic simulations, inverse-modeling tools, and preliminary surrogate
+workflow developed to date. The remaining work will establish the accuracy
+and applicability of these tools, address the three proposed research
+questions, and integrate the findings into the dissertation. Existing
+implementations will be treated as preliminary until the verification and
+evaluation required for their intended uses have been completed.
+
+The schedule assumes continued access to the available field observations,
+appropriate computational resources, and timely advisor and committee
+review. The scope and manuscript requirements will be confirmed early,
+including whether the program and committee require completed, submitted,
+or accepted manuscripts. Journal submission is included as a planning
+milestone; journal acceptance is an external outcome whose timing cannot
+be guaranteed. Any outstanding proposal, comprehensive-examination, and
+candidacy requirements will be scheduled for completion in February 2027,
+subject to program requirements and committee availability.
+
+\section{Research Phases and Manuscript Milestones}
+\label{sec:timeline-phases}
+
+\subsection{Shared Data and Model Foundation: December 2026--February 2027}
+
+Initial work will finalize the data inventory, observation definitions,
+parameter conventions, and core experiment specifications. Analytical and
+finite-volume calculations will be checked against appropriate reference
+cases. Numerical verification will address benchmark agreement, conservation,
+spatial and temporal refinement, and relevant domain-boundary effects for
+the pressure and strain outputs used in inversion. A verification decision
+in late February will identify the model configurations qualified for the
+subsequent studies. Comparisons between numerical codes will use matched
+physical problems and observation definitions.
+
+\subsection{Paper 1: Pressure-Loading Assumptions}
+
+The first study will use the qualified analytical and finite-volume
+framework to evaluate how loading assumptions affect inferred geometry
+and mechanical response. Experiments will include synthetic recovery,
+uncertainty analysis, and evaluation against available field observations.
+This study can proceed while verification of the more complex numerical
+model continues. A complete manuscript draft is targeted for March 2027,
+followed by coauthor review and submission by 30 April 2027.
+
+\subsection{Paper 2: Identifiability and Monitoring Design}
+
+The second study will examine selected hydraulic, mechanical, and geometric
+parameter combinations and evaluate practical monitoring alternatives.
+Primary target parameters and observation definitions will be agreed by
+mid-March. Sensitivity screening will be followed by nonlinear inversion
+tests that include relevant mechanical and observation uncertainty.
+Monitoring designs will be compared under explicit cost or resource
+constraints. Core analyses are targeted for completion by mid-June, a
+complete manuscript draft by 30 June, and submission by 31 July 2027.
+
+\subsection{Paper 3: Reliable Sequential Inference}
+
+The third study will share qualified model configurations and simulation
+data with the second study. Surrogate assessment will begin with the
+existing reduced-output and Gaussian-process approach. Subsequent tests
+will evaluate approximation error, uncertainty, predictive performance,
+and computational time in sequential inference. Field evaluation will use
+time-ordered replay of the available observations, with independent data
+reserved for evaluation where feasible. Essential results and a complete
+scientific draft are targeted for 15 August 2027. Coauthor review and
+journal preparation will continue to the submission target of
+15 September 2027.
+
+\section{Dissertation Preparation and Completion}
+\label{sec:timeline-dissertation}
+
+Dissertation writing will proceed throughout the research period.
+The introduction, literature synthesis, and common methods will be
+developed early and updated as the studies progress. A complete integrated
+dissertation will be provided to the advisor by 31 August 2027, followed
+by circulation of an advisor-approved version to the committee by
+15 September. This sequence requires the scientific content of Paper~3
+to be complete in August, even though its journal submission is planned
+for September.
+
+The proposed defense date is 15 October 2027. Committee-required
+corrections and approval will precede the internal target of 1 November
+for initial electronic dissertation submission. Formatting review is
+targeted for completion by mid-November, with remaining capacity reserved
+for corrections and administrative tasks within the applicable university
+deadlines. These are internal planning targets and will be moved earlier
+if required by the published deadlines.
+
+At the planning baseline of 7 December 2026, Clemson lists 11 June 2027
+as the comprehensive-examination completion deadline for December 2027
+graduation; the final GS7 and electronic dissertation deadlines remain
+to be announced.\footnote{\href{https://www.clemson.edu/graduate/academics/deadlines-for-completing-your-program.html}{Clemson Graduate School: Graduation Deadlines}, accessed 7 December 2026.}
+The Registrar's calendar lists doctoral hooding on 15 December and
+graduation on 16 December 2027, subject to change.\footnote{\href{https://www.clemson.edu/registrar/academic-resources/calendar.html?semester=fall\&year=2027}{Clemson Registrar: Fall 2027 Academic Calendar}, accessed 7 December 2026.}
+Program requirements and official deadlines will take precedence over
+the internal schedule.
+
+\begin{table}[p]
+\centering
+\singlespacing
+\small
+\renewcommand{\arraystretch}{1.18}
+\caption[Internal research and dissertation milestones]{Proposed internal
+research and dissertation milestones. Submission and defense targets
+depend on scientific readiness, coauthor or committee approval, and
+applicable university deadlines.}
+\label{tab:research-milestones}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.68\textwidth}@{}}
+\toprule
+\textbf{Target} & \textbf{Milestone and required output} \\
+\midrule
+January 2027 & Complete proposal draft, audit data and computational
+requirements, and document analytical/FV reference checks. \\
+15 February 2027 & Complete outstanding proposal and candidacy requirements,
+subject to program and committee arrangements. \\
+28 February 2027 & Make the numerical verification decision and document
+qualified configurations and remaining limitations. \\
+15 March 2027 & Fix the primary parameterization and observation definitions
+shared by Papers~2 and~3. \\
+30 April 2027 & Submit Paper~1 after a complete March draft and coauthor review. \\
+31 July 2027 & Submit Paper~2 after a complete June draft and coauthor review. \\
+15 August 2027 & Complete Paper~3's essential results and scientific draft. \\
+31 August 2027 & Deliver the complete integrated dissertation to the advisor. \\
+15 September 2027 & Submit Paper~3 and circulate the advisor-approved
+dissertation to the committee. \\
+15 October 2027 & Hold the dissertation defense, subject to committee
+availability and university deadlines. \\
+1--15 November 2027 & Target committee-approved ETD submission and formatting
+approval; adjust to the official deadlines when published. \\
+December 2027 & Complete remaining administrative requirements and graduate. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dependencies, Progress Review, and Contingencies}
+\label{sec:timeline-contingencies}
+
+Figure~\ref{fig:research-gantt} summarizes the planned overlap among
+research, manuscript preparation, and dissertation completion.
+Paper~1 depends on qualified analytical/FV calculations. Numerical claims
+in Papers~2 and~3 depend on appropriate verification, and production
+surrogate ensembles will use a documented, qualified model version.
+Early parameter-selection results will guide the training domain without
+requiring Paper~2 to be published before Paper~3 begins.
+
+Progress will be reviewed weekly and assessed against scientific
+deliverables with the advisor each month. If numerical verification or
+simulation cost threatens the schedule, the study will be restricted to
+qualified configurations or a smaller defensible parameter set, with the
+resulting limits stated explicitly. Missing field measurements will be
+identified and will not be replaced by simulated values presented as
+observations.
+
+New sensor deployment, extensive fracture-network development, additional
+thermal or reactive processes, and alternative deep-learning architectures
+will be considered only when their value and resources are established
+without delaying the core studies. The schedule retains capacity for
+failed simulations, requested analyses, journal revisions, and committee
+feedback. A delay at a scientific gate will trigger a scope and schedule
+review rather than an automatic declaration that the task is complete.
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\singlespacing
+
+\resizebox{0.98\linewidth}{!}{%
+\begin{ganttchart}[
+    time slot format=isodate-yearmonth,
+    time slot unit=month,
+    x unit=1cm,
+    y unit title=0.45cm,
+    y unit chart=0.38cm,
+    hgrid={*1{draw=black!12, line width=0.2pt}},
+    vgrid={*1{draw=black!16, line width=0.2pt}},
+    canvas/.append style={fill=white, draw=black!30},
+    title/.append style={fill=black!7, draw=black!25},
+    title label font=\sffamily\small\bfseries,
+    title height=1,
+    bar height=0.54,
+    bar top shift=0.23,
+    bar left shift=0.08,
+    bar right shift=-0.08,
+    bar label font=\sffamily\small,
+    bar label node/.append style={text width=6.8cm, align=left},
+    group left shift=0,
+    group right shift=0,
+    group height=0.20,
+    group peaks height=0.12,
+    group label font=\sffamily\small\bfseries,
+    group label node/.append style={text width=6.8cm, align=left},
+    milestone height=0.55,
+    milestone top shift=0.225,
+    milestone left shift=0.40,
+    milestone right shift=-0.40,
+    milestone/.append style={fill=black!80, draw=black!80},
+    milestone label font=\sffamily\small\itshape,
+    milestone label node/.append style={text width=6.8cm, align=left}
+]{2026-12}{2027-12}
+
+\gantttitlecalendar{year, month=shortname} \\
+
+% SHARED FOUNDATION
+\ganttset{
+    bar/.append style={fill=TimelineShared!75, draw=TimelineShared},
+    group/.append style={fill=TimelineShared, draw=TimelineShared}
+}
+\ganttgroup{Shared foundations}{2026-12}{2027-02} \\
+\ganttbar{Proposal, scope and data audit}{2026-12}{2027-02} \\
+\ganttbar{Analytical/FV reference checks}{2027-01}{2027-01} \\
+\ganttbar{Coupled-model verification}{2027-01}{2027-02} \\
+\ganttmilestone{Verification decision (28 Feb)}{2027-02} \\
+
+% PAPER 1
+\ganttset{
+    bar/.append style={fill=TimelinePaperOne!75, draw=TimelinePaperOne},
+    group/.append style={fill=TimelinePaperOne, draw=TimelinePaperOne}
+}
+\ganttgroup{Paper 1: Pressure-loading assumptions}{2027-01}{2027-04} \\
+\ganttbar{Loading models and synthetic recovery}{2027-01}{2027-03} \\
+\ganttbar{Field comparison and error analysis}{2027-02}{2027-03} \\
+\ganttbar[bar/.append style={fill=TimelinePaperOne!15}]
+    {Manuscript writing and review}{2027-03}{2027-04} \\
+\ganttmilestone{Paper 1 submission (30 Apr)}{2027-04} \\
+
+% PAPER 2
+\ganttset{
+    bar/.append style={fill=TimelinePaperTwo!75, draw=TimelinePaperTwo},
+    group/.append style={fill=TimelinePaperTwo, draw=TimelinePaperTwo}
+}
+\ganttgroup{Paper 2: Identifiability and design}{2027-02}{2027-07} \\
+\ganttbar{Parameterization and sensitivity}{2027-02}{2027-03} \\
+\ganttbar{Identifiability and sensor design}{2027-03}{2027-06} \\
+\ganttbar[bar/.append style={fill=TimelinePaperTwo!15}]
+    {Manuscript writing and review}{2027-05}{2027-07} \\
+\ganttmilestone{Paper 2 submission (31 Jul)}{2027-07} \\
+
+% PAPER 3
+\ganttset{
+    bar/.append style={fill=TimelinePaperThree!75, draw=TimelinePaperThree},
+    group/.append style={fill=TimelinePaperThree, draw=TimelinePaperThree}
+}
+\ganttgroup{Paper 3: Surrogate-assisted inference}{2027-03}{2027-09} \\
+\ganttbar{Training design and surrogate audit}{2027-03}{2027-06} \\
+\ganttbar{Sequential inference and field replay}{2027-06}{2027-08} \\
+\ganttbar[bar/.append style={fill=TimelinePaperThree!15}]
+    {Manuscript writing and review}{2027-07}{2027-09} \\
+\ganttmilestone{Core results and draft ready (15 Aug)}{2027-08} \\
+\ganttmilestone{Paper 3 submission (15 Sep)}{2027-09} \\
+
+% DISSERTATION AND COMPLETION
+\ganttset{
+    bar/.append style={fill=TimelineDissertation!18, draw=TimelineDissertation},
+    group/.append style={fill=TimelineDissertation, draw=TimelineDissertation}
+}
+\ganttgroup{Dissertation and completion}{2027-01}{2027-12} \\
+\ganttbar{Common chapters and synthesis}{2027-01}{2027-08} \\
+\ganttmilestone{Full draft to advisor (31 Aug)}{2027-08} \\
+\ganttbar{Committee review and defense preparation}{2027-09}{2027-10} \\
+\ganttmilestone{Defense target (15 Oct; provisional)}{2027-10} \\
+\ganttbar{Corrections and ETD submission}{2027-10}{2027-11} \\
+\ganttbar[bar/.append style={fill=black!5, draw=black!55, dashed}]
+    {Contingency, revisions and archiving}{2027-11}{2027-12} \\
+\ganttmilestone[milestone/.append style={fill=white, draw=black}]
+    {Graduation target (Dec 2027)}{2027-12}
+
+\end{ganttchart}%
+}
+
+\caption[Proposed dissertation research schedule, 2026--2027]{%
+Proposed dissertation schedule, December 2026--December 2027.
+Colors distinguish workstreams. Dark task bars denote analysis, pale bars
+writing or review, dashed bars contingency, and diamonds milestones.
+Dates are planning targets; defense and ETD targets remain subject to
+official deadlines and committee availability.}
+\label{fig:research-gantt}
+\end{figure}
+\end{landscape}
